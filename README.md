@@ -1,6 +1,6 @@
-# 🌍 Wanderlust - Interactive Travel Planner
+# 🌍 Wanderlust - Interactive Travel Map
 
-Wanderlust is a **MERN stack** web application that enhances travel planning, journaling, and exploration with an **interactive map, AI-powered journaling, and gamification features**. Plan trips, track expenses, and relive memories—all in one place!  
+Wanderlust is a **MERN stack** web application that enhances travel planning, journaling, and exploration with an **interactive map, journaling, and gamification features**. Plan trips, track expenses, and relive memories—all in one place!  
 
 ## ✨ Features  
 
@@ -21,9 +21,9 @@ Wanderlust is a **MERN stack** web application that enhances travel planning, jo
    - Earn achievement badges for travel milestones.  
    - Dashboard notifications for incomplete trips, upcoming plans, and journal reminders.  
 
-5. **🔔 Personalized Notifications**  
+5. **🔔 Notifications**  
    - Get reminders for pending journal entries and upcoming trips.  
-   - Insights on travel habits and personalized trip recommendations.  
+   - Insights on travel habits.
 
 ## 🛠 Tech Stack  
 
