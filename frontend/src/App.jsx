@@ -1,20 +1,13 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Home from './pages/Home/Home';
-import Login from './pages/Login/Login';
-import SignUp from './pages/SignUp/SignUp';
+import { Routes, Route } from "react-router-dom";
+import Home from "./pages/Home"
 
-const routes = (
-  <Router>
+function App() {
+  return (
     <Routes>
-      <Route path = "/dashboard" exact element={<Home />}></Route>
-      <Route path = "/login" exact element={<Login />}></Route>
-      <Route path = "/signup" exact element={<SignUp />}></Route>
+      <Route path="/" element={<Home />} />
+      {/* <Route path="/about" element={<About />} /> */}
     </Routes>
-  </Router>
-)
-const App = () => {
-  return <div>{routes}</div>;
+  );
 }
 
 export default App;
