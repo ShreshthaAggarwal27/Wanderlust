@@ -5,12 +5,12 @@ import mapImage from "../assets/images/map.webp";
 import notesImage from "../assets/images/notes.webp";
 import journalImage from "../assets/images/journal.webp";
 import notificationImage from "../assets/images/notification.webp";
-import { Link, useNavigate } from "react-router-dom";
+import analyticsImage from "../assets/images/analytics-2.png";
+import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import { motion } from "framer-motion";
 
 const HeroSection = () => {
-  const navigate = useNavigate();
-
   return (
     <div className="relative w-full h-screen bg-white flex flex-col items-center pt-20 p-10 top-20">
     <Navbar />
@@ -25,29 +25,45 @@ const HeroSection = () => {
         <p className="text-gray-700 mt-10">
           Effortlessly map your journeys, document your experiences, and track your travels
         </p>
-        <button onClick={() => navigate("/auth", { state: { showLogin: false } })} className="bg-red-500 text-white px-6 py-3 rounded-lg font-semibold mt-6">Get Started</button>
+        <Link to="/signup" className="bg-red-500 text-white px-6 py-3 rounded-lg font-semibold mt-6">Get Started</Link>
       </div>
 
       {/* Floating Elements */}
-      <div className="absolute top-10 left-10 transform rotate-[-10deg] shadow-lg p-2 bg-white rounded-lg border border-gray-300 ml-5">
+      <motion.div
+        initial={{ x: -100, opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
+        transition={{ duration: 1, delay: 0.6 }}
+        className="absolute top-10 left-10 transform rotate-[-10deg] shadow-lg p-2 bg-white rounded-lg border border-gray-300 ml-5">
         <img src={mapImage} alt="Map" className="w-42" />
         <p className="text-md text-center font-semibold">Interactive Maps</p>
-      </div>
+      </motion.div>
 
-      <div className="absolute top-10 right-10 transform rotate-[10deg] shadow-lg p-2 bg-white rounded-lg border border-gray-300 mr-10">
+      <motion.div 
+        initial={{ x: 100, opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
+        transition={{ duration: 1, delay: 0.6 }}
+        className="absolute top-10 right-10 transform rotate-[10deg] shadow-lg p-2 bg-white rounded-lg border border-gray-300 mr-10">
         <img src={notificationImage} alt="Reminders" className="w-30 m-5" />
         <p className="text-md text-center font-semibold">Reminders</p>
-      </div>
+      </motion.div>
 
-      <div className="absolute bottom-40 left-10 transform rotate-[10deg] shadow-lg p-2 bg-white rounded-lg border border-gray-300 ml-5">
-        <img src={notesImage} alt="Notes" className="w-40" />
-        <p className="text-md text-center font-semibold">Write Notes</p>
-      </div>
+      <motion.div 
+        initial={{ x: -100, opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
+        transition={{ duration: 1, delay: 0.6 }}
+        className="absolute bottom-40 left-10 transform rotate-[10deg] shadow-lg p-2 bg-white rounded-lg border border-gray-300 ml-5">
+        <img src={analyticsImage} alt="Analytics" className="w-40" />
+        <p className="text-md text-center font-semibold">Travel Analytics</p>
+      </motion.div>
 
-      <div className="absolute bottom-40 right-10 transform rotate-[-10deg] shadow-lg p-2 bg-white rounded-lg border border-gray-300 mr-10">
+      <motion.div 
+        initial={{ x: 100, opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
+        transition={{ duration: 1, delay: 0.6 }}
+        className="absolute bottom-40 right-10 transform rotate-[-10deg] shadow-lg p-2 bg-white rounded-lg border border-gray-300 mr-10">
         <img src={journalImage} alt="Journaling" className="w-36 m-3" />
         <p className="text-md text-center font-semibold">Journaling</p>
-      </div>
+      </motion.div>
     </div>
   );
 };
