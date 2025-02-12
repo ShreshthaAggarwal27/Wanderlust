@@ -4,6 +4,8 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import EmailVerificationPage from "./pages/EmailVerificationPage";
 import Dashboard from "./pages/Dashboard";
+import ForgotPasswordPage from "./pages/ForgotPassword";
+import ResetPasswordPage from "./pages/ResetPassword";
 import { Toaster } from 'react-hot-toast';
 import { useAuthStore } from "../store/authStore";
 
@@ -41,6 +43,8 @@ function App() {
       <Route path="/signup" element=<RedirectAuthenticatedUser>{<Signup />}</RedirectAuthenticatedUser> />
       <Route path="/verify-email" element={<EmailVerificationPage />} />
       <Route path="/dashboard" element=<ProtectedRoute>{<Dashboard />}</ProtectedRoute>/>
+	  <Route path="/forgot-password" element=<RedirectAuthenticatedUser>{<ForgotPasswordPage />}</RedirectAuthenticatedUser> />
+      <Route path="/reset-password" element=<RedirectAuthenticatedUser>{<ResetPasswordPage />}</RedirectAuthenticatedUser> />
     </Routes>
     <Toaster />
     </>
