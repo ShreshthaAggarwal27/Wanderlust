@@ -1,12 +1,18 @@
 import React from 'react';
 import logo from "../assets/images/logo.png";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuthStore } from '../../store/authStore';
-import { LuCircleUserRound } from "react-icons/lu";
 import { CircleUserRound } from 'lucide-react';
 
 const Navbar = () => {
-  const {isAuthenticated} = useAuthStore();
+  const { isAuthenticated, logout } = useAuthStore();
+  const navigate = useNavigate(); // React Router navigation hook
+
+  const handleLogout = () => {
+    logout();
+    navigate("/"); // Redirect to login after logout
+  };
+
   return (
     <nav className="fixed top-0 left-0 z-20 flex justify-between items-center w-full px-10 py-4 bg-white shadow-md">
       {/* Logo */}
@@ -20,10 +26,30 @@ const Navbar = () => {
         <a href="#" className="hover:underline mt-3">Features</a>
         <a href="#" className="hover:underline mt-3">About</a>
         <a href="#" className="hover:underline mt-3">Contact Us</a>
-        {isAuthenticated && <Link to="/dashboard"> <CircleUserRound className='mt-3' strokeWidth={1.5} size={27}/></Link>}
-        <Link to={isAuthenticated? "/logout" : "/login"} className="bg-blue-500 text-white px-4 py-2 rounded-lg font-semibold">
-        {isAuthenticated? "Logout" : "Login"}
-        </Link>
+
+        {/* Show Profile Icon Only When Authenticated */}
+        {isAuthenticated && (
+          <Link to="/dashboard">
+            <CircleUserRound className="mt-3" strokeWidth={1.5} size={27} />
+          </Link>
+        )}
+
+        {/* Login / Logout Button */}
+        {isAuthenticated ? (
+          <button
+            onClick={handleLogout}
+            className="bg-blue-500 text-white px-4 py-2 rounded-lg font-semibold"
+          >
+            Logout
+          </button>
+        ) : (
+          <Link
+            to="/login"
+            className="bg-blue-500 text-white px-4 py-2 rounded-lg font-semibold"
+          >
+            Login
+          </Link>
+        )}
       </div>
     </nav>
   );
