@@ -1,9 +1,34 @@
 import React from "react";
 import { FcGoogle } from "react-icons/fc";
+import { LuCircleUserRound } from "react-icons/lu";
+import { MdOutlineEmail } from "react-icons/md";
+import { RiLockPasswordLine } from "react-icons/ri";
 import Navbar from "../components/Navbar";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Loader } from "lucide-react";
+import PasswordStrengthMeter from "../components/passwordStrengthMeter";
+import { useAuthStore } from "../../store/authStore";
 
-const Signup = ({ setIsLogin }) => {
+const Signup = () => {
+  const [name, setName] = useState("");
+	const [email, setEmail] = useState("");
+	const [password, setPassword] = useState("");
+	const navigate = useNavigate();
+  const { signup, error, isLoading } = useAuthStore();
+
+
+	const handleSignUp = async (e) => {
+		e.preventDefault();
+
+    try {
+      await signup(email, password, name);
+      navigate("/verify-email");
+    } catch (error) {
+      
+    }
+
+	};
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 relative">
       <Navbar />
@@ -26,57 +51,61 @@ const Signup = ({ setIsLogin }) => {
         <p className="mt-4 text-center text-gray-500 text-sm">or use your email:</p>
 
         {/* Form Fields */}
-        <form>
+        <form onSubmit={handleSignUp}>
           {/* Name Field */}
           <div className="mt-3">
-            <label className="block text-sm font-medium text-gray-600">Name</label>
-            <input
-              type="text"
-              placeholder="Enter your name"
-              className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-              required
-            />
+            <div className="relative">
+              <LuCircleUserRound className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500" />
+              <input
+                type="text"
+                placeholder="Enter your Full Name"
+                className="w-full px-4 py-2 pl-10 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+              />
+            </div>
           </div>
-
           {/* Email Field */}
           <div className="mt-3">
-            <label className="block text-sm font-medium text-gray-600">Email</label>
-            <input
-              type="email"
-              placeholder="Enter your email"
-              className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-              required
-            />
+            <div className="relative">
+              <MdOutlineEmail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500" />
+              <input
+                type="email"
+                placeholder="Enter your email"
+                className="w-full px-4 py-2 pl-10 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
           </div>
 
           {/* Password Field */}
           <div className="mt-3">
-            <label className="block text-sm font-medium text-gray-600">Password</label>
-            <input
-              type="password"
-              placeholder="Enter your password"
-              className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-              required
-            />
+            <div className="relative">
+              <RiLockPasswordLine className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500" />
+              <input
+                type="password"
+                placeholder="Enter your password"
+                className="w-full px-4 py-2 pl-10 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </div>
           </div>
-
-          {/* Confirm Password Field */}
-          <div className="mt-3">
-            <label className="block text-sm font-medium text-gray-600">Confirm Password</label>
-            <input
-              type="password"
-              placeholder="Re-enter your password"
-              className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-              required
-            />
-          </div>
+          {error && <p className="text-red-500 font-semibold mt-2">{error}</p>}
+          {/* Password Strength */}
+					<PasswordStrengthMeter password={password} />
 
           {/* Submit Button */}
           <button
             type="submit"
-            className="w-full bg-blue-500 text-white py-2 mt-4 rounded-md hover:bg-blue-600"
+            className="w-full bg-blue-500 text-white py-2 mt-8 rounded-md hover:bg-blue-600"
+            disabled={isLoading}
           >
-            SIGN UP
+            {isLoading ? <Loader className="animate-spin mx-auto" size={24} /> : "SIGN UP"}
           </button>
         </form>
 

@@ -1,10 +1,20 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { FcGoogle } from "react-icons/fc";
+import { MdOutlineEmail } from "react-icons/md";
+import { RiLockPasswordLine } from "react-icons/ri";
 import Navbar from "../components/Navbar";
 
 const Login = ({ setIsLogin }) => {
   const location = useLocation();
+  const [email, setEmail] = useState("");
+	const [password, setPassword] = useState("");
+
+
+	const handleLogin = async (e) => {
+		e.preventDefault();
+	};
+
 
   useEffect(() => {
     if (location.state?.showLogin !== undefined) {
@@ -20,7 +30,7 @@ const Login = ({ setIsLogin }) => {
       <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(0,0,0,0.1)_1px,transparent_1px)] bg-[size:15px_15px] z-0"></div>
 
       {/* Login Box */}
-      <div className="bg-white  w-full max-w-md p-8 pt-12 mt-8 rounded-lg shadow-lg z-10 relative h-125 ">
+      <div className="bg-white w-full max-w-md p-8 mt-14 rounded-lg shadow-xl z-10 relative">
         <h2 className="text-2xl font-bold text-blue-500 text-center">Login</h2>
 
         {/* Social Login */}
@@ -34,28 +44,42 @@ const Login = ({ setIsLogin }) => {
         <p className="mt-4 text-center text-gray-500 text-sm">or use your email:</p>
 
         {/* Form Fields */}
-        <form>
+        <form onSubmit={handleLogin}>
           {/* Email Field */}
           <div className="mt-3">
-            <label className="block text-sm font-medium text-gray-600">Email</label>
-            <input
-              type="email"
-              placeholder="Enter your email"
-              className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-              required
-            />
+            <div className="relative">
+              <MdOutlineEmail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500" />
+              <input
+                type="email"
+                placeholder="Enter your email"
+                className="w-full px-4 py-2 pl-10 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                value={email}
+						    onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
           </div>
 
           {/* Password Field */}
           <div className="mt-3">
-            <label className="block text-sm font-medium text-gray-600">Password</label>
-            <input
-              type="password"
-              placeholder="Enter your password"
-              className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-              required
-            />
+            <div className="relative">
+              <RiLockPasswordLine className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500" />
+              <input
+                type="password"
+                placeholder="Enter your password"
+                className="w-full px-4 py-2 pl-10 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                value={password}
+						    onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </div>
           </div>
+
+          <p className="mt-4 text-sm">
+            <Link to="/forgot-password" className="text-blue-500 font-semibold">
+              Forget Password?
+            </Link>
+          </p>
 
           {/* Submit Button */}
           <button

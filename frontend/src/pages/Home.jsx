@@ -9,8 +9,10 @@ import analyticsImage from "../assets/images/analytics-2.png";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { motion } from "framer-motion";
+import { useAuthStore } from "../../store/authStore";
 
 const HeroSection = () => {
+  const { isAuthenticated } = useAuthStore();
   return (
     <div className="relative w-full h-screen bg-white flex flex-col items-center pt-20 p-10 top-20">
     <Navbar />
@@ -25,7 +27,7 @@ const HeroSection = () => {
         <p className="text-gray-700 mt-10">
           Effortlessly map your journeys, document your experiences, and track your travels
         </p>
-        <Link to="/signup" className="bg-red-500 text-white px-6 py-3 rounded-lg font-semibold mt-6">Get Started</Link>
+        <Link to={isAuthenticated? "/dashboard" : "/signup"} className="bg-red-500 text-white px-6 py-3 rounded-lg font-semibold mt-6">{isAuthenticated? "Go to your Dashboard": "Get Started"}</Link>
       </div>
 
       {/* Floating Elements */}

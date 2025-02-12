@@ -1,25 +1,23 @@
 import express from 'express';
 import dotenv from 'dotenv';
-import cors from 'cors';
-import mongoose from 'mongoose';
+import cors from "cors";
+import { connectDB } from './db/CONNECTdb.js';
+import authRoutes from "./routes/auth.route.js";
+import cookieParser from 'cookie-parser';
 
 dotenv.config();
+
 const app = express();
-
-// Middleware
-app.use(express.json());
-app.use(cors());
-
-// Database Connection
-// mongoose.connect(process.env.MONGO_URI, {
-//     useNewUrlParser: true,
-//     useUnifiedTopology: true
-// }).then(() => console.log("MongoDB Connected"))
-//   .catch(err => console.log(err));
-
-// Routes
-app.get('/', (req, res) => res.send('API is running...'));
-
-// Server Listen
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
+app.use(cors({origin:"http://localhost:5173", credentials:true}));
+
+app.use(express.json());
+app.use(cookieParser());
+
+app.use("/api/auth", authRoutes);
+
+app.listen(PORT, () => {
+    connectDB(); 
+    console.log("Server is running on port: ", PORT);
+});
