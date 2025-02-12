@@ -4,15 +4,27 @@ import { FcGoogle } from "react-icons/fc";
 import { MdOutlineEmail } from "react-icons/md";
 import { RiLockPasswordLine } from "react-icons/ri";
 import Navbar from "../components/Navbar";
+import { useNavigate } from "react-router-dom";
+import { useAuthStore } from "../../store/authStore";
+import { motion } from "framer-motion";
+import { Loader } from "lucide-react";
 
 const Login = ({ setIsLogin }) => {
-  const location = useLocation();
   const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
+	const { login, isLoading, error } = useAuthStore();
 
 	const handleLogin = async (e) => {
 		e.preventDefault();
+    try{
+      await login(email, password);
+      navigate("/dashboard");
+    }
+    catch(error){
+      console.log(error);
+    }
 	};
 
 
@@ -80,14 +92,18 @@ const Login = ({ setIsLogin }) => {
               Forget Password?
             </Link>
           </p>
+          {error && <p className='text-red-500 font-semibold mb-2'>{error}</p>}
 
           {/* Submit Button */}
-          <button
-            type="submit"
-            className="w-full bg-blue-500 text-white py-2 mt-4 rounded-md hover:bg-blue-600"
-          >
-            LOGIN
-          </button>
+          <motion.button
+						whileHover={{ scale: 1.02 }}
+						whileTap={{ scale: 0.98 }}
+						className='w-full mt-4 py-3 px-4 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-bold rounded-lg shadow-lg hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-900 transition duration-200'
+						type='submit'
+						disabled={isLoading}
+					>
+						{isLoading ? <Loader className='w-6 h-6 animate-spin  mx-auto' /> : "Login"}
+					</motion.button>
         </form>
 
         <p className="mt-4 text-sm text-center">
