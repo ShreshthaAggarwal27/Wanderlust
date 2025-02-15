@@ -1,16 +1,17 @@
-import React from 'react';
+import React, { useState } from "react";
 import logo from "../assets/images/logo.png";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuthStore } from '../store/authStore';
-import { CircleUserRound } from 'lucide-react';
+import { useAuthStore } from "../store/authStore";
+import { CircleUserRound, Bell } from "lucide-react";
 
-const Navbar = () => {
+const Navbar = ({ username, avatar }) => {
+  const [isDropdownOpen, setDropdownOpen] = useState(false);
   const { isAuthenticated, logout } = useAuthStore();
   const navigate = useNavigate(); // React Router navigation hook
 
   const handleLogout = () => {
     logout();
-    navigate("/"); // Redirect to login after logout
+    navigate("/"); // Redirect to home after logout
   };
 
   return (
@@ -27,21 +28,43 @@ const Navbar = () => {
         <a href="#" className="hover:underline mt-3">About</a>
         <a href="#" className="hover:underline mt-3">Contact Us</a>
 
-        {/* Show Profile Icon Only When Authenticated */}
-        {isAuthenticated && (
-          <Link to="/dashboard">
-            <CircleUserRound className="mt-3" strokeWidth={1.5} size={27} />
-          </Link>
-        )}
-
-        {/* Login / Logout Button */}
+        {/* Authenticated User Section */}
         {isAuthenticated ? (
-          <button
-            onClick={handleLogout}
-            className="bg-blue-500 text-white px-4 py-2 rounded-lg font-semibold"
-          >
-            Logout
-          </button>
+          <div className="relative flex items-center gap-4 mt-3">
+          <Bell className="text-gray-700 cursor-pointer hover:text-blue-500" strokeWidth={1.5} size={27} />
+            
+
+            {/* User Dropdown */}
+            <div
+              className="flex items-center gap-2 cursor-pointer"
+              onClick={() => setDropdownOpen(!isDropdownOpen)}
+            >
+              <CircleUserRound className="text-gray-700 hover:text-blue-500" strokeWidth={1.5} size={27} />
+              <span className="font-semibold text-gray-700">{username || "User"}</span>
+            </div>
+
+            {/* Dropdown Menu */}
+            {isDropdownOpen && (
+              <div className="absolute right-0 mt-55
+               w-48 bg-white shadow-lg rounded-lg overflow-hidden border">
+                <Link to="/profile" className="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                  My Profile
+                </Link>
+                <Link to="/my-trips" className="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                  My Trips
+                </Link>
+                <Link to="/settings" className="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                  Settings
+                </Link>
+                <button
+                  className="block w-full text-left px-4 py-2 text-red-600 hover:bg-gray-100"
+                  onClick={handleLogout}
+                >
+                  Logout
+                </button>
+              </div>
+            )}
+          </div>
         ) : (
           <Link
             to="/login"
