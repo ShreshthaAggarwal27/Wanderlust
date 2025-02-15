@@ -9,7 +9,7 @@ import analyticsImage from "../assets/images/analytics-2.png";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { motion } from "framer-motion";
-import { useAuthStore } from "../../store/authStore";
+import { useAuthStore } from "../store/authStore";
 
 const HeroSection = () => {
   const { isAuthenticated } = useAuthStore();

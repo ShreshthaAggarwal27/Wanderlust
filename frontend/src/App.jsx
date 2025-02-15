@@ -7,7 +7,7 @@ import Dashboard from "./pages/Dashboard";
 import ForgotPasswordPage from "./pages/ForgotPassword";
 import ResetPasswordPage from "./pages/ResetPassword";
 import { Toaster } from 'react-hot-toast';
-import { useAuthStore } from "../store/authStore";
+import { useAuthStore } from "./store/authStore";
 
 const ProtectedRoute = ({ children }) => {
 	const { isAuthenticated, user } = useAuthStore();
