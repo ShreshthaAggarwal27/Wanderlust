@@ -1,0 +1,71 @@
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { Bell } from "lucide-react";
+import logo from "../assets/images/logo.png";
+import avatar from "../assets/images/logo.png"; // Local avatar image
+
+const DashboardNavbar = ({ username }) => {
+  const [isDropdownOpen, setDropdownOpen] = useState(false);
+
+  return (
+    <nav className="fixed top-0 left-0 w-full bg-white shadow-md flex justify-between items-center px-10 py-4 z-50">
+      {/* Logo */}
+      <Link to="/dashboard" className="text-3xl font-bold flex items-center text-gray-700">
+        <img src={logo} alt="Logo" className="w-12 mr-2" /> WanderLust
+      </Link>
+
+      {/* Right Icons */}
+      <div className="flex items-center gap-6 relative">
+        {/* Notifications Icon */}
+        <Bell className="text-gray-700 cursor-pointer hover:text-blue-500" size={28} />
+
+        {/* User Profile with Dropdown */}
+        <div className="relative">
+          <div
+            className="flex items-center gap-2 cursor-pointer"
+            onClick={() => setDropdownOpen(!isDropdownOpen)}
+          >
+            <img
+              src={avatar}
+              alt="User Avatar"
+              className="w-10 h-10 rounded-full border border-gray-300"
+            />
+            <span className="font-semibold text-gray-700">{username || "User"}</span>
+          </div>
+
+          {/* Dropdown Menu */}
+          {isDropdownOpen && (
+            <div className="absolute right-0 mt-2 w-48 bg-white shadow-lg rounded-lg overflow-hidden border">
+              <Link
+                to="/profile"
+                className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+              >
+                My Profile
+              </Link>
+              <Link
+                to="/my-trips"
+                className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+              >
+                My Trips
+              </Link>
+              <Link
+                to="/settings"
+                className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+              >
+                Settings
+              </Link>
+              <button
+                className="block w-full text-left px-4 py-2 text-red-600 hover:bg-gray-100"
+                onClick={() => console.log("Logout clicked")}
+              >
+                Logout
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+export default DashboardNavbar;

@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import url('https://fonts.google.com/specimen/Concert+One');
+
+.wanderlust-font {
+  font-family: 'Concert+One', sans-serif;
+}
