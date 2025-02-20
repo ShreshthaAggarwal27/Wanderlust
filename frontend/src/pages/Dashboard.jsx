@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
 import { PieChart, Pie, Cell, Tooltip } from "recharts";
@@ -6,6 +6,8 @@ import Calendar from "react-calendar";
 import "react-calendar/dist/Calendar.css";
 import { motion } from "framer-motion";
 import { useAuthStore } from "../store/authStore";
+import useTripStore from "../store/tripStore";
+import { format } from "date-fns";
 
 const expenseData = [
   { name: "Flights", value: 20000, color: "#FF6B6B" },
@@ -23,6 +25,11 @@ const recommendations = [
 const Dashboard = () => {
   const [date, setDate] = useState(new Date());
   const { user } = useAuthStore();
+  const { trips, fetchTrips } = useTripStore();
+
+   useEffect(() => {
+      fetchTrips();
+    }, [fetchTrips]);
 
   return (
     <div className="h-screen flex bg-gray-100">
@@ -37,7 +44,7 @@ const Dashboard = () => {
           {/* Trip Overview Card */}
           <div className="bg-white p-6 rounded-lg shadow-md">
             <h2 className="text-xl font-semibold mb-3">Total Trips</h2>
-            <p className="text-3xl font-bold text-blue-500">5</p>
+            <p className="text-2xl font-bold text-blue-500">{trips.length}</p>
           </div>
 
           {/* Expense Overview Card */}
@@ -66,8 +73,22 @@ const Dashboard = () => {
           {/* Travel Plans */}
           <div className="bg-white p-6 rounded-lg shadow-md">
             <h2 className="text-xl font-semibold mb-3">Upcoming Trips</h2>
-            <p className="text-lg text-gray-500">Goa (March 2025)</p>
+
+            {trips?.filter((trip) => new Date(trip.startDate) > new Date()).length > 0 ? (
+              <ul className="list-disc list-inside">
+                {trips
+                  ?.filter((trip) => new Date(trip.startDate) > new Date()) // Only future trips
+                  .map((trip) => (
+                    <li key={trip._id} className="text-lg text-gray-500">
+                      {trip.title} ({format(new Date(trip.startDate), "MMMM yyyy")})
+                    </li>
+                  ))}
+              </ul>
+            ) : (
+              <p className="text-gray-400">No upcoming trips</p>
+            )}
           </div>
+
         </div>
 
         {/* Lower Section */}
