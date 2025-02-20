@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 import cors from "cors";
 import { connectDB } from './db/CONNECTdb.js';
 import authRoutes from "./routes/auth.route.js";
+import tripRoutes from "./routes/trip.route.js";
 import cookieParser from 'cookie-parser';
 
 dotenv.config();
@@ -16,6 +17,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use("/api/auth", authRoutes);
+app.use("/api/trips", tripRoutes);
 
 app.listen(PORT, () => {
     connectDB(); 

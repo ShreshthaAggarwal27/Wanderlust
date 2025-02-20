@@ -8,7 +8,8 @@ export const verifyToken = (req, res, next) => {
 
 		if (!decoded) return res.status(401).json({ success: false, message: "Unauthorized - invalid token" });
 
-		req.userId = decoded.userId;
+		req.user = { userId: decoded.userId };
+		console.log("Decoded User:", req.user);
 		next();
 	} catch (error) {
 		console.log("Error in verifyToken ", error);

@@ -5,7 +5,7 @@ import { PlusCircle, Edit, Trash, BarChart, Map, Calendar } from "lucide-react";
 const Sidebar = () => {
   return (
     <aside className="fixed left-0 top-16 w-64 h-screen bg-gray-900 text-white flex flex-col py-6 px-4">
-      <h2 className="text-2xl font-bold mb-6 text-center">Dashboard</h2>
+      <Link to="/dashboard"><h2 className="text-2xl font-bold mb-6 text-center">Dashboard</h2></Link>
       
       <nav className="space-y-4">
         <Link to="/create-trip" className="flex items-center gap-3 p-3 hover:bg-gray-700 rounded-lg">

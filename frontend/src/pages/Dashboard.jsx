@@ -5,6 +5,7 @@ import { PieChart, Pie, Cell, Tooltip } from "recharts";
 import Calendar from "react-calendar";
 import "react-calendar/dist/Calendar.css";
 import { motion } from "framer-motion";
+import { useAuthStore } from "../store/authStore";
 
 const expenseData = [
   { name: "Flights", value: 20000, color: "#FF6B6B" },
@@ -21,10 +22,11 @@ const recommendations = [
 
 const Dashboard = () => {
   const [date, setDate] = useState(new Date());
+  const { user } = useAuthStore();
 
   return (
     <div className="h-screen flex bg-gray-100">
-      <Navbar username="Priti Kumari" />
+      <Navbar username={user.name} />
       <Sidebar />
 
       {/* Main Content Area */}

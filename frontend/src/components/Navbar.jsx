@@ -4,9 +4,9 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../store/authStore";
 import { CircleUserRound, Bell } from "lucide-react";
 
-const Navbar = ({ username, avatar }) => {
-  const [isDropdownOpen, setDropdownOpen] = useState(false);
-  const { isAuthenticated, logout } = useAuthStore();
+const Navbar = ({ username }) => {
+  const [ isDropdownOpen, setDropdownOpen ] = useState(false);
+  const { isAuthenticated, logout, user } = useAuthStore();
   const navigate = useNavigate(); // React Router navigation hook
 
   const handleLogout = () => {
@@ -40,14 +40,14 @@ const Navbar = ({ username, avatar }) => {
               onClick={() => setDropdownOpen(!isDropdownOpen)}
             >
               <CircleUserRound className="text-gray-700 hover:text-blue-500" strokeWidth={1.5} size={27} />
-              <span className="font-semibold text-gray-700">{username || "User"}</span>
+              <span className="font-semibold text-gray-700">{user.name || "User"}</span>
             </div>
 
             {/* Dropdown Menu */}
             {isDropdownOpen && (
               <div className="absolute right-0 mt-55
                w-48 bg-white shadow-lg rounded-lg overflow-hidden border">
-                <Link to="/profile" className="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                <Link to="/dashboard" className="block px-4 py-2 text-gray-700 hover:bg-gray-100">
                   My Profile
                 </Link>
                 <Link to="/my-trips" className="block px-4 py-2 text-gray-700 hover:bg-gray-100">
