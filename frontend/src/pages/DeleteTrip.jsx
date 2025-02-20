@@ -1,15 +1,18 @@
-import React, { useState } from "react";
-
-const dummyTrips = [
-  { id: 1, name: "Paris Adventure", destination: "Paris", startDate: "2025-06-01", endDate: "2025-06-10" },
-  { id: 2, name: "Beach Getaway", destination: "Maldives", startDate: "2025-07-15", endDate: "2025-07-25" },
-  { id: 3, name: "Mountain Trek", destination: "Himalayas", startDate: "2025-08-10", endDate: "2025-08-20" },
-];
+import React, { useState, useEffect } from "react";
+import useTripStore from "../store/tripStore";
+import { useNavigate } from "react-router-dom";
+import Navbar from "../components/Navbar";
+import Sidebar from "../components/Sidebar";
 
 const DeleteTrip = () => {
-  const [trips, setTrips] = useState(dummyTrips);
+  const { trips, fetchTrips, isLoading, error, deleteTrip } = useTripStore();
   const [selectedTripId, setSelectedTripId] = useState("");
   const [showModal, setShowModal] = useState(false);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    fetchTrips();
+  }, [fetchTrips]);
 
   // Handle trip selection
   const handleTripSelection = (event) => {
@@ -17,29 +20,40 @@ const DeleteTrip = () => {
   };
 
   // Handle delete confirmation
-  const handleDelete = () => {
+  const handleDelete = async (e) => {
+    e.preventDefault();
     if (!selectedTripId) {
       alert("Please select a trip to delete.");
       return;
     }
 
-    setTrips(trips.filter((trip) => trip.id !== parseInt(selectedTripId)));
+    await deleteTrip(selectedTripId);
     setShowModal(false);
-    setSelectedTripId(""); // Reset selection
     alert("Trip deleted successfully!");
+    navigate("/my-trips");
   };
 
+  if (isLoading) return <p>Loading...</p>;
+  if (error) return <p className="text-red-500">Error: {error}</p>;
+
   return (
-    <div className="max-w-xl mx-auto bg-white p-6 shadow-md rounded-md mt-10">
+    <div>
+      <Navbar />
+      <Sidebar />
+    <div className="ml-140 mt-25 max-w-2xl mx-auto bg-white p-6 shadow-md rounded-md mt-10">
       <h2 className="text-2xl font-bold mb-4">Delete a Trip</h2>
 
       {/* Select Trip Dropdown */}
       <label className="block font-semibold mb-2">Select a Trip to Delete:</label>
-      <select className="w-full p-2 border rounded-md mb-4" onChange={handleTripSelection} value={selectedTripId}>
+      <select
+        className="w-full p-2 border rounded-md mb-4"
+        onChange={handleTripSelection}
+        value={selectedTripId}
+      >
         <option value="">-- Choose a Trip --</option>
-        {trips.map((trip) => (
-          <option key={trip.id} value={trip.id}>
-            {trip.name} - {trip.destination}
+        {(trips || []).map((trip) => (
+          <option key={trip._id} value={trip._id}>
+            {trip.title} - {trip.destination}
           </option>
         ))}
       </select>
@@ -62,7 +76,10 @@ const DeleteTrip = () => {
             <h3 className="text-lg font-bold mb-2">Are you sure?</h3>
             <p className="text-gray-600 mb-4">This action cannot be undone.</p>
             <div className="flex justify-center space-x-4">
-              <button onClick={handleDelete} className="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600">
+              <button
+                onClick={handleDelete}
+                className="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600"
+              >
                 Yes, Delete
               </button>
               <button onClick={() => setShowModal(false)} className="bg-gray-300 px-4 py-2 rounded-md">
@@ -72,6 +89,7 @@ const DeleteTrip = () => {
           </div>
         </div>
       )}
+    </div>
     </div>
   );
 };
