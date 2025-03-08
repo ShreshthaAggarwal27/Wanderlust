@@ -188,3 +188,17 @@ export const checkAuth = async (req, res) => {
 		res.status(400).json({ success: false, message: error.message });
 	}
 };
+
+export const deleteUser = async (req, res) => {
+	try {
+	  const deletedUser = await User.findOneAndDelete({ _id: req.params.id });
+  
+	  if (!deletedUser) {
+		return res.status(404).json({ message: "User not found" });
+	  }
+  
+	  res.json({ message: "User and associated trips deleted successfully" });
+	} catch (error) {
+	  res.status(500).json({ message: "Error deleting user", error });
+	}
+};

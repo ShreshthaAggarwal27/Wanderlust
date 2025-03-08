@@ -93,11 +93,11 @@ const MyTrips = () => {
         <MapContainer center={[20, 0]} zoom={2} className="w-full h-80 rounded-md border shadow-md">
           <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
           {filteredTrips.map((trip) => (
-            <Marker key={trip._id} position={trip.location}>
+            <Marker key={trip._id} position={trip.map.startLocation}>
               <Popup>
-                <strong>{trip.name}</strong>
+                <strong>{trip.title}</strong>
                 <p>{trip.destination}</p>
-                <p><FaMapMarkerAlt className="inline" /> Location</p>
+                <p><FaMapMarkerAlt className="inline" /> Start Location</p>
               </Popup>
             </Marker>
           ))}

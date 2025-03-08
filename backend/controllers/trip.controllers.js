@@ -6,22 +6,40 @@ export const createTrip = async (req, res) => {
     console.log("Request Body:", req.body);
     console.log("Request User:", req.user); // Debugging line
 
-    if (!req.user || !req.user.userId) { // Fix this line
+    // Ensure user authentication is valid
+    if (!req.user || !req.user.userId) {
       return res.status(401).json({ message: "Unauthorized: User ID missing" });
     }
 
-    const { title, destination, startDate, endDate, location } = req.body;
-    if (!title || !destination || !startDate || !endDate || !location) {
+    const { title, destination, startDate, endDate, budget, map } = req.body;
+
+    // Validate required fields
+    if (!title || !destination || !startDate || !endDate || !budget || !map || !map.startLocation) {
       return res.status(400).json({ message: "Missing required fields" });
     }
 
+    // Ensure end date is later than start date
+    if (new Date(endDate) <= new Date(startDate)) {
+      return res.status(400).json({ message: "End date must be later than start date." });
+    }
+
+    // Create new trip
     const newTrip = await Trip.create({
       title,
       destination,
       startDate,
       endDate,
-      location,
-      userId: req.user.userId, // ✅ Use req.user.userId instead of req.user.id
+      budget,
+      map: {
+        startLocation: {
+          lat: map.startLocation.lat,
+          lng: map.startLocation.lng,
+          notes: map.startLocation.notes || "",
+          amount: map.startLocation.amount || 0,
+        },
+        route: map.route || [],
+      },
+      userId: req.user.userId, // Use req.user.userId
     });
 
     res.status(201).json(newTrip);
@@ -30,6 +48,7 @@ export const createTrip = async (req, res) => {
     res.status(500).json({ message: "Internal Server Error", error: error.message });
   }
 };
+
 
 
 // Get all trips
@@ -47,6 +66,17 @@ export const getAllTrips = async (req, res) => {
     res.status(200).json({success: true, trips});
   } catch (error) {
     res.status(500).json({ error: "Error fetching trips" });
+  }
+};
+
+
+export const getTrip = async(req, res) => {
+  try {
+    const trip = await Trip.findById(req.params.id);
+    if(!trip) return res.status(404).json({ error: "Trip not Found" });
+    res.status(200).json({success: true, trip});
+  } catch (error) {
+    res.status(500).json({ error: "Error fetching the trip" });
   }
 };
 

@@ -55,7 +55,7 @@ function App() {
       <Route path="/my-trips" element=<ProtectedRoute>{<MyTrips />}</ProtectedRoute>/>
       <Route path="/analytics" element=<ProtectedRoute>{<Analytics />}</ProtectedRoute>/>
       <Route path="/travel-plans" element=<ProtectedRoute>{<TravelPlans />}</ProtectedRoute>/>
-	  <Route path="/forgot-password" element=<RedirectAuthenticatedUser>{<ForgotPasswordPage />}</RedirectAuthenticatedUser> />
+	    <Route path="/forgot-password" element=<RedirectAuthenticatedUser>{<ForgotPasswordPage />}</RedirectAuthenticatedUser> />
       <Route path="/reset-password" element=<RedirectAuthenticatedUser>{<ResetPasswordPage />}</RedirectAuthenticatedUser> />
     </Routes>
     <Toaster />
