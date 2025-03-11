@@ -40,7 +40,7 @@ const Navbar = ({ username }) => {
               onClick={() => setDropdownOpen(!isDropdownOpen)}
             >
               <CircleUserRound className="text-gray-700 hover:text-blue-500" strokeWidth={1.5} size={27} />
-              <span className="font-semibold text-gray-700">{user.name || "User"}</span>
+              <span className="font-semibold text-gray-700">{username || "User"}</span>
             </div>
 
             {/* Dropdown Menu */}

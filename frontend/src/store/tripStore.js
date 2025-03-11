@@ -3,7 +3,7 @@ import axios from "axios";
 
 const API_URL = "http://localhost:5000/api/trips";
 
-const useTripStore = create((set) => ({
+const useTripStore = create((set, get) => ({
   trips: [],
   trip: null,
   isLoading: false,
@@ -41,8 +41,8 @@ const useTripStore = create((set) => ({
   getTripById: async (id) => {
     set({ isLoading: true });
     try {
-      const response = await axios.get(`${API_URL}/${id}`);
-      set({ trip: response.data, isLoading: false });
+      const response = await axios.get(`${API_URL}/my-trips/${id}`);
+      set({ trip: response.data.trip, isLoading: false });
     } catch (error) {
       set({ error: error.message, isLoading: false });
     }
@@ -73,6 +73,56 @@ const useTripStore = create((set) => ({
       set({ error: error.message, isLoading: false });
     }
   },
+
+  // addLocationToTrip: async (id, newLocation) => {
+  //   set({ isLoading: true });
+  //   try {
+  //     const { getTripById, updateTrip } = get(); // Get state functions
+
+  //     // Fetch the latest trip data
+  //     await getTripById(id); 
+  //     const updatedTrip = get().trip; // Get updated trip after fetching
+
+  //     if (!updatedTrip) throw new Error("Trip not found");
+
+  //     // Ensure route exists before modifying
+  //     const updatedRoute = [...(updatedTrip.map?.route || []), newLocation];
+
+  //     // Update only the map.route field
+  //     await updateTrip(id, { map: { ...updatedTrip.map, route: updatedRoute } });
+
+  //   } catch (error) {
+  //     set({ error: error.message, isLoading: false });
+  //   }
+  // },
+
+  addLocationToTrip: async (id, newLocation) => {
+    set({ isLoading: true });
+    try {
+      const { trip, updateTrip } = get(); // Use current state
+  
+      if (!trip) throw new Error("Trip not found");
+  
+      console.log("New Location:", newLocation); // Debugging
+  
+      // Ensure route exists before modifying
+      const updatedRoute = [...(trip.map?.route || []), newLocation];
+  
+      console.log("Updated Route:", updatedRoute); // Debugging
+  
+      // Update only the map.route field
+      await updateTrip(id, { 
+        map: { 
+          ...trip.map, // Preserve existing map fields
+          route: updatedRoute, // Update only the route
+        } 
+      });
+  
+    } catch (error) {
+      set({ error: error.message, isLoading: false });
+    }
+  },
+
 }));
 
 export default useTripStore;

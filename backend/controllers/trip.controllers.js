@@ -35,7 +35,7 @@ export const createTrip = async (req, res) => {
           lat: map.startLocation.lat,
           lng: map.startLocation.lng,
           notes: map.startLocation.notes || "",
-          amount: map.startLocation.amount || 0,
+          expenses:map.startLocation.expenses || [],
         },
         route: map.route || [],
       },

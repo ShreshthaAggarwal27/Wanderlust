@@ -70,18 +70,24 @@ const LocationMarker = ({ setMarkerPosition, setTrip, setAddress }) => {
 };
 
 export default function CreateTrip() {
+
   const [trip, setTrip] = useState({
     title: "",
     destination: "",
     startDate: "",
     endDate: "",
     budget: "",
-    map: { startLocation: {}, route: [] },
+    map: {
+      startLocation: { lat: null, lng: null, notes: "", expenses: [] },
+      route: []
+    }
   });
+  
 
   const [markerPosition, setMarkerPosition] = useState(null);
   const [visibleInput, setVisibleInput] = useState(""); 
   const [address, setAddress] = useState(""); 
+  const [newExpense, setNewExpense] = useState({ amount: "", expenseType: "" });
 
   const navigate = useNavigate();
   const { isLoading, createTrip } = useTripStore();
@@ -91,11 +97,10 @@ export default function CreateTrip() {
     try {
       await createTrip(trip);
       toast.success("Trip created successfully!");
-      navigate("/my-trips");
+      navigate(`/my-trips/`);
     } catch (error) {
       console.error(error);
       toast.error("Failed to create trip. Try again.");
-      alert("Failed to create trip. Try again.");
     }
   };
 
@@ -200,45 +205,92 @@ export default function CreateTrip() {
 
                     {visibleInput === "note" && (
                       <textarea
-                        className="w-full h-16 p-2 border rounded-lg"
-                        placeholder="Write a note..."
-                        value={trip.map.startLocation?.notes || ""}
-                        onChange={(e) => 
-                          setTrip(prev => ({ 
-                            ...prev, 
-                            map: { 
-                              ...prev.map, 
-                              startLocation: { 
-                                ...prev.map.startLocation, 
-                                notes: e.target.value, 
-                              } 
-                            } 
-                          }))
-                        }
+                        className="w-76 p-2 border rounded-lg"
+                        placeholder="Add a note..."
+                        rows="4"
+                        value={trip.map.startLocation.notes}
+                        onChange={(e) => setTrip({ ...trip, map: {...trip.map, startLocation:{...trip.map.startLocation, notes: e.target.value}} })}
                       />
                     )}
+
 
                     {visibleInput === "amount" && (
-                      <input
-                        className="w-full p-2 border rounded-lg"
-                        type="number"
-                        placeholder="Amount Spent"
-                        value={trip.map.startLocation?.amount || 0}
-                        onChange={(e) => 
-                          setTrip(prev => ({ 
-                            ...prev, 
-                            map: { 
-                              ...prev.map, 
-                              startLocation: { 
-                                ...prev.map.startLocation, 
-                                amount: Number(e.target.value), 
-                              } 
-                            } 
-                          }))
-                        }
-                      />
-                    )}
+                    <div>
+                      {trip.map.startLocation.expenses?.length > 0 && (
+                        <div className="mt-2">
+                          <h4 className="font-semibold text-gray-600">Expenses:</h4>
+                          <ul className="text-sm">
+                            {trip.map.startLocation.expenses.map((expense, index) => (
+                              <li key={index} className="flex justify-between">
+                                <span>{expense.expenseType}</span>
+                                <span className="font-bold">₹{expense.amount}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
 
+                      <div className="space-y-2">
+                        <input
+                          className="w-full p-2 border rounded-lg"
+                          type="number"
+                          placeholder="Amount Spent"
+                          value={newExpense?.amount || ""}
+                          onChange={(e) =>
+                            setNewExpense({ ...newExpense, amount: Number(e.target.value) })
+                          }
+                        />
+                        <select
+                          className="w-full p-2 border rounded-lg"
+                          value={newExpense?.expenseType || ""}
+                          onChange={(e) => {
+                            const value = e.target.value;
+                            setNewExpense({ ...newExpense, expenseType: value });
+                          }}
+                        >
+                          <option value="">Select Expense Type</option>
+                          <option value="Food">Food</option>
+                          <option value="Transport">Transport</option>
+                          <option value="Shopping">Shopping</option>
+                          <option value="Entertainment">Entertainment</option>
+                          <option value="Bills">Bills</option>
+                          <option value="Other">Other</option>
+                        </select>
+
+                        {newExpense?.expenseType === "Other" && (
+                          <input
+                            className="w-full p-2 border rounded-lg mt-2"
+                            type="text"
+                            placeholder="Enter custom expense type"
+                            value={newExpense?.customExpense || ""}
+                            onChange={(e) =>
+                              setNewExpense({ ...newExpense, customExpense: e.target.value })
+                            }
+                          />
+                        )}
+
+                        <button
+                          className="w-full p-2 bg-blue-500 text-white rounded-lg"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setTrip((prev) => ({
+                              ...prev,
+                              map: {
+                                ...prev.map,
+                                startLocation: {
+                                  ...prev.map.startLocation,
+                                  expenses: [...(prev.map.startLocation.expenses || []), newExpense],
+                                },
+                              },
+                            }));
+                            setNewExpense({ amount: "", expenseType: "" });
+                          }}
+                        >
+                          Add Expense
+                        </button>
+                      </div>
+                    </div>
+                  )}
                     {visibleInput === "image" && (
                       <input
                         className="w-full p-2 border rounded-lg"
@@ -252,9 +304,13 @@ export default function CreateTrip() {
           </MapContainer>
         </div>
 
-        <motion.button className="mt-5 p-3 w-[300px] text-white bg-blue-600 rounded-lg" onClick={handleCreateTrip}>
+        <motion.button 
+          className="mt-5 p-3 w-[710px] text-white bg-blue-600 rounded-lg" 
+          onClick={handleCreateTrip}
+        >
           {isLoading ? <Loader className="animate-spin mx-auto" size={24} /> : "Create Trip"}
         </motion.button>
+
       </div>
       <ToastContainer />
     </div>
