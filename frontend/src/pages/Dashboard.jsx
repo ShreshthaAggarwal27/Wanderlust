@@ -1,30 +1,91 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
 import { PieChart, Pie, Cell, Tooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid, Legend } from "recharts";
-import Calendar from "react-calendar";
 import "react-calendar/dist/Calendar.css";
 import { motion } from "framer-motion";
 import { useAuthStore } from "../store/authStore";
 import useTripStore from "../store/tripStore";
 import { format } from "date-fns";
-
-const recommendations = [
-  { id: 1, name: "Bali, Indonesia", image: "/assets/images/bali.jpg" },
-  { id: 2, name: "Paris, France", image: "/assets/images/paris.jpg" },
-  { id: 3, name: "Santorini, Greece", image: "/assets/images/santorini.jpg" },
-];
+// import axios from "axios";
 
 const Dashboard = () => {
-  const [date, setDate] = useState(new Date());
+  // const [date, setDate] = useState(new Date());
   const { user } = useAuthStore();
   const { trips, fetchTrips } = useTripStore();
-  const nameParts = user?.name?.trim().split(" ") || [];
-  const firstName = nameParts[0] || ""; // First name
+  const [recommendations, setRecommendations] = useState([]);
 
+  const nameParts = user?.name?.trim().split(" ") || [];
+  const firstName = nameParts[0] || "";
+
+  // Fetch trips when component mounts
   useEffect(() => {
     fetchTrips();
   }, [fetchTrips]);
+
+
+  useEffect(() => {
+    const fallbackImages = [
+      "/images/fallback1.jfif",
+      "/images/fallback2.jpg",
+      "/images/fallback3.jfif",
+      "/images/fallback4.jfif",
+      "/images/fallback5.jpeg",
+      "/images/fallback6.jpg"
+    ];
+  
+    const fetchRecommendations = async () => {
+      try {
+        const randomOffset = Math.floor(Math.random() * 1000); 
+        const response = await fetch(
+          `https://wft-geo-db.p.rapidapi.com/v1/geo/cities?limit=6&countryIds=IN,US,FR,IT,ES,TH&minPopulation=100000&offset=${randomOffset}`,
+          {
+            headers: {
+              "X-RapidAPI-Key": import.meta.env.VITE_GEO_DB_API_KEY,
+              "X-RapidAPI-Host": "wft-geo-db.p.rapidapi.com",
+            },
+          }
+        );
+  
+        if (!response.ok) {
+          throw new Error("Failed to fetch city recommendations");
+        }
+  
+        const data = await response.json();
+  
+        if (data && data.data && data.data.length > 0) {
+          const recommendedCities = data.data.map((city, index) => ({
+            id: city.id,
+            name: city.city, 
+            imageUrl: fallbackImages[index % fallbackImages.length], // Assigns a fallback image
+          }));
+  
+          setRecommendations(recommendedCities);
+        } else {
+          throw new Error("No cities found in API response");
+        }
+      } catch (error) {
+        console.error("Error fetching travel recommendations:", error);
+  
+        // If API fails, use default city names with fallback images
+        const defaultCities = [
+          "Paris", "New York", "London", "Tokyo", "Sydney", "Dubai"
+        ];
+  
+        const fallbackRecommendations = defaultCities.map((city, index) => ({
+          id: `fallback-${index}`,
+          name: city,
+          imageUrl: fallbackImages[index % fallbackImages.length], // Use fallback images
+        }));
+  
+        setRecommendations(fallbackRecommendations);
+      }
+    };
+  
+    fetchRecommendations();
+  }, []);
+  
+  
 
   const prepareExpenseData = (trips) => {
     if (!trips || trips.length === 0) return [];
@@ -180,6 +241,7 @@ const Dashboard = () => {
               <p className="text-gray-400">No upcoming trips</p>
             )}
           </div>
+          </div>
 
           {/* Travel Recommendations */}
           <div className="bg-white p-6 rounded-lg shadow-md">
@@ -190,29 +252,37 @@ const Dashboard = () => {
                   key={place.id}
                   className="rounded-lg overflow-hidden shadow-md hover:shadow-xl cursor-pointer"
                   whileHover={{ scale: 1.05 }}
+                  onClick={() => window.open(`https://www.google.com/search?q=${place.name}+travel`, "_blank")}
                 >
-                  <img src={place.image} alt={place.name} className="w-full h-24 object-cover" />
+                  <img
+                    src={place.imageUrl}
+                    alt={place.name}
+                    className="w-full h-24 object-cover"
+                    onError={(e) => (e.target.src = "/assets/images/placeholder.jpg")} // Fallback image
+                  />
                   <p className="text-center font-semibold p-2">{place.name}</p>
                 </motion.div>
               ))}
             </div>
           </div>
-        </div>
 
-        {/* Journaling Section */}
-        <motion.div
-          className="mt-8 bg-white p-6 rounded-lg shadow-md"
-          whileHover={{ scale: 1.02 }}
-        >
-          <h2 className="text-xl font-semibold mb-3">Your Travel Journal</h2>
-          <textarea
-            className="w-full h-40 p-3 border rounded-lg"
-            placeholder="Write about your adventures..."
-          />
-        </motion.div>
-      </main>
-    </div>
-  );
+
+      {/* Journaling Section */}
+      <motion.div
+        className="mt-8 bg-white p-6 rounded-lg shadow-md"
+        whileHover={{ scale: 1.02 }}
+      >
+        <h2 className="text-xl font-semibold mb-3">Your Travel Journal</h2>
+        <textarea
+          className="w-full h-40 p-3 border rounded-lg"
+          placeholder="Write about your adventures..."
+        />
+      </motion.div>
+</main>
+
+</div>
+
+);
 };
 
 export default Dashboard;
