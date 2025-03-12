@@ -2,7 +2,7 @@
 	import Navbar from '../components/Navbar'
 	import { useNavigate } from 'react-router-dom';
 	import { motion } from 'framer-motion';
-	import { useAuthStore } from '../store/authStore';
+	import useAuthStore from '../store/authStore';
 
 	const EmailVerificationPage = () => {
 		const [code, setCode] = useState(["", "", "", "", "", ""]);

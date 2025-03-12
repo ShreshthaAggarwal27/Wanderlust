@@ -13,7 +13,7 @@ import Analytics from "./pages/Analytics";
 import MyTrips from "./pages/MyTrips";
 import TripDetails from "./pages/TripDetails"
 import { Toaster } from 'react-hot-toast';
-import { useAuthStore } from "./store/authStore";
+import useAuthStore from "./store/authStore";
 
 const ProtectedRoute = ({ children }) => {
 	const { isAuthenticated, user } = useAuthStore();

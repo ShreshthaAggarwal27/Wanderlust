@@ -78,7 +78,7 @@ export default function CreateTrip() {
     endDate: "",
     budget: "",
     map: {
-      startLocation: { lat: null, lng: null, notes: "", expenses: [] },
+      startLocation: { lat: null, lng: null, notes: "", expenses: [], images: [] },
       route: []
     }
   });
@@ -92,6 +92,47 @@ export default function CreateTrip() {
   const navigate = useNavigate();
   const { isLoading, createTrip } = useTripStore();
 
+  const handleImageUpload = async (event) => {
+    const files = event.target.files; // Array of selected files
+    const formData = new FormData();
+  
+    for (let i = 0; i < files.length; i++) {
+      formData.append("images", files[i]); // Append each file to FormData
+    }
+  
+    try {
+      // Send the files to the backend
+      const response = await fetch("http://localhost:5000/api/trips/my-trip/upload-images", {
+        method: "POST",
+        body: formData,
+      });
+  
+      if (!response.ok) {
+        throw new Error("Failed to upload images");
+      }
+  
+      const data = await response.json();
+      const imageUrls = data.urls;
+  
+      // Update the trip state with the new image URLs
+      setTrip((prev) => ({
+        ...prev,
+        map: {
+          ...prev.map,
+          startLocation: {
+            ...prev.map.startLocation,
+            images: [...prev.map.startLocation.images || [], ...imageUrls],
+          },
+        },
+      }));
+  
+      toast.success("Images uploaded successfully!");
+    } catch (error) {
+      console.error("Error uploading images:", error);
+      toast.error("Failed to upload images. Try again.");
+    }
+  };
+
   const handleCreateTrip = async (e) => {
     e.preventDefault();
     try {
@@ -104,47 +145,65 @@ export default function CreateTrip() {
     }
   };
 
-  return (
-    <div className="p-4 space-y-6 max-w-4xl mx-auto">
-      <Navbar />
-      <Sidebar />
-      <div className="ml-40 mt-20 mx-auto">
-        <h1 className="text-3xl font-bold text-center">Create a New Trip</h1>
 
-        <div className="mt-5 grid grid-cols-2 gap-4">
-          <input
-            className="p-3 col-span-2 border rounded-lg w-full"
-            type="text"
-            placeholder="Trip Title"
-            value={trip.title}
-            onChange={(e) => setTrip({ ...trip, title: e.target.value })}
-          />
+  return (
+  <div className="p-4 space-y-6 max-w-4xl mx-auto">
+    <Navbar />
+    <Sidebar />
+    <div className="ml-40 mt-20 mx-auto">
+      <h1 className="text-3xl font-bold text-center">Create a New Trip</h1>
+
+      {/* Trip Title */}
+      <input
+        className="mt-5 p-3 col-span-2 border rounded-lg w-full"
+        type="text"
+        placeholder="Trip Title"
+        value={trip.title}
+        onChange={(e) => setTrip({ ...trip, title: e.target.value })}
+      />
+
+      {/* Start Date and End Date */}
+      <div className="mt-5 grid grid-cols-2 gap-4">
+        {/* Start Date */}
+        <div className="flex flex-col">
+          <label className="text-sm font-medium mb-1">Start Date</label>
           <input
             className="p-3 border rounded-lg w-full"
             type="date"
+            placeholder="Select Start Date"
             value={trip.startDate}
-            min={new Date(Date.now() + 86400000 * 2).toISOString().split("T")[0]} 
+            min={new Date(Date.now() + 86400000 * 2).toISOString().split("T")[0]} // Minimum date is 2 days from now
             onChange={(e) => setTrip({ ...trip, startDate: e.target.value })}
           />
+        </div>
+
+        {/* End Date */}
+        <div className="flex flex-col">
+          <label className="text-sm font-medium mb-1">End Date</label>
           <input
             className="p-3 border rounded-lg w-full"
             type="date"
+            placeholder="Select End Date"
             value={trip.endDate}
-            min={trip.startDate || new Date(Date.now() + 86400000 * 3).toISOString().split("T")[0]}
+            min={trip.startDate || new Date(Date.now() + 86400000 * 3).toISOString().split("T")[0]} // Minimum date is 3 days from now or after start date
             onChange={(e) => setTrip({ ...trip, endDate: e.target.value })}
           />
         </div>
-        <input
-            className="mt-5 p-3 border rounded-lg w-full"
-            type="number"
-            placeholder="Budget"
-            value={trip.budget}
-            onChange={(e) => setTrip({ ...trip, budget: Number(e.target.value) })}
-          />
+      </div>
 
-        <p className="mt-5 text-lg font-medium">
-          Destination: <span className="text-blue-600">{trip.destination || "Not selected"}</span>
-        </p>
+      {/* Budget */}
+      <input
+        className="mt-5 p-3 border rounded-lg w-full"
+        type="number"
+        placeholder="Budget"
+        value={trip.budget}
+        onChange={(e) => setTrip({ ...trip, budget: Number(e.target.value) })}
+      />
+
+      {/* Destination */}
+      <p className="mt-5 text-lg font-medium">
+        Destination: <span className="text-blue-600">{trip.destination || "Not selected"}</span>
+      </p>
 
         <div className="mt-5 h-80 border rounded-lg overflow-hidden relative">
           <MapContainer center={[20, 78]} zoom={5} className="w-full h-full">
@@ -291,12 +350,30 @@ export default function CreateTrip() {
                       </div>
                     </div>
                   )}
-                    {visibleInput === "image" && (
-                      <input
-                        className="w-full p-2 border rounded-lg"
-                        type="file"
-                      />
-                    )}
+                  {visibleInput === "image" && (
+                    <input
+                      className="w-full p-2 border rounded-lg"
+                      type="file"
+                      multiple
+                      onChange={handleImageUpload}
+                    />
+                  )}
+                  {/* Display uploaded images */}
+                  {trip.map.startLocation.images?.length > 0 && (
+                    <div className="mt-4">
+                      <h4 className="font-semibold">Uploaded Images:</h4>
+                      <div className="flex flex-wrap gap-2">
+                        {trip.map.startLocation.images.map((image, index) => (
+                          <img
+                            key={index}
+                            src={image}
+                            alt={`Uploaded Image ${index + 1}`}
+                            className="w-24 h-24 object-cover rounded-lg"
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   </div>
                 </Popup>
               </Marker>

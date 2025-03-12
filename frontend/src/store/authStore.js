@@ -5,7 +5,7 @@ const API_URL = "http://localhost:5000/api/auth";
 
 axios.defaults.withCredentials = true;
 
-export const useAuthStore = create((set) => ({
+const useAuthStore = create((set) => ({
     user:null,
     isAuthenticated: false,
     error: null,
@@ -96,4 +96,6 @@ export const useAuthStore = create((set) => ({
 			throw error;
 		}
 	},
-}))
+}));
+
+export default useAuthStore;

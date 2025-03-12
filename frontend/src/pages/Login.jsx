@@ -5,7 +5,7 @@ import { MdOutlineEmail } from "react-icons/md";
 import { RiLockPasswordLine } from "react-icons/ri";
 import Navbar from "../components/Navbar";
 import { useNavigate } from "react-router-dom";
-import { useAuthStore } from "../store/authStore";
+import useAuthStore from "../store/authStore";
 import { motion } from "framer-motion";
 import { Loader } from "lucide-react";
 

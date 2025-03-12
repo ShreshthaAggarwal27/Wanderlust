@@ -74,28 +74,6 @@ const useTripStore = create((set, get) => ({
     }
   },
 
-  // addLocationToTrip: async (id, newLocation) => {
-  //   set({ isLoading: true });
-  //   try {
-  //     const { getTripById, updateTrip } = get(); // Get state functions
-
-  //     // Fetch the latest trip data
-  //     await getTripById(id); 
-  //     const updatedTrip = get().trip; // Get updated trip after fetching
-
-  //     if (!updatedTrip) throw new Error("Trip not found");
-
-  //     // Ensure route exists before modifying
-  //     const updatedRoute = [...(updatedTrip.map?.route || []), newLocation];
-
-  //     // Update only the map.route field
-  //     await updateTrip(id, { map: { ...updatedTrip.map, route: updatedRoute } });
-
-  //   } catch (error) {
-  //     set({ error: error.message, isLoading: false });
-  //   }
-  // },
-
   addLocationToTrip: async (id, newLocation) => {
     set({ isLoading: true });
     try {

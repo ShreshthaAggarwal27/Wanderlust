@@ -8,7 +8,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { Loader } from "lucide-react";
 import PasswordStrengthMeter from "../components/passwordStrengthMeter";
-import { useAuthStore } from "../store/authStore";
+import useAuthStore from "../store/authStore";
 
 const Signup = () => {
   const [name, setName] = useState("");

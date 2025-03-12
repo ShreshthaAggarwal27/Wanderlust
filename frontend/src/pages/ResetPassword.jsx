@@ -4,7 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { Lock } from "lucide-react";
 import toast from "react-hot-toast";
 import Navbar from "../components/Navbar";
-import { useAuthStore } from "../store/authStore";
+import useAuthStore from "../store/authStore";
 
 const ResetPasswordPage = () => {
 	const [password, setPassword] = useState("");
