@@ -1,13 +1,13 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import logo from "../assets/images/logo.png";
 import { Link, useNavigate } from "react-router-dom";
 import useAuthStore from "../store/authStore";
 import { CircleUserRound, Bell } from "lucide-react";
 
 const Navbar = ({ username }) => {
-  const [ isDropdownOpen, setDropdownOpen ] = useState(false);
+  const [isDropdownOpen, setDropdownOpen] = useState(false);
   const { isAuthenticated, logout, user } = useAuthStore();
-  const navigate = useNavigate(); // React Router navigation hook
+  const navigate = useNavigate();
 
   const handleLogout = () => {
     logout();
@@ -15,18 +15,18 @@ const Navbar = ({ username }) => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 z-20 flex justify-between items-center w-full px-10 py-4 bg-white shadow-md">
+    <nav className="fixed top-0 left-0 z-20 flex justify-between items-center w-full px-10 py-4 bg-blue-100 shadow-md">
       {/* Logo */}
-      <Link to="/" className="text-3xl font-bold flex items-center text-gray-700">
+      <Link to="/" className="text-3xl font-bold flex items-center text-gray-800">
         <img src={logo} alt="Logo" className="w-12 mr-2" /> WanderLust
       </Link>
 
       {/* Navigation Links */}
       <div className="flex gap-6 text-lg">
         <Link to="/" className="hover:underline mt-3">Home</Link>
-        <a href="#" className="hover:underline mt-3">Features</a>
-        <a href="#" className="hover:underline mt-3">About</a>
-        <a href="#" className="hover:underline mt-3">Contact Us</a>
+        <Link to="/features" className="hover:underline mt-3">Features</Link>
+        <Link to="/about" className="hover:underline mt-3">About</Link>
+        <Link to="/contact" className="hover:underline mt-3">Contact Us</Link>
 
         {/* Authenticated User Section */}
         {isAuthenticated ? (

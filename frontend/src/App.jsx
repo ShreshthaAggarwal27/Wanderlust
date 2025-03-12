@@ -12,6 +12,8 @@ import UpdateTrip from "./pages/UpdateTrip";
 import Analytics from "./pages/Analytics";
 import MyTrips from "./pages/MyTrips";
 import TripDetails from "./pages/TripDetails"
+import AboutUs from "./pages/AboutUs"; 
+import ContactUs from "./pages/ContactUs"; 
 import { Toaster } from 'react-hot-toast';
 import useAuthStore from "./store/authStore";
 
@@ -57,6 +59,8 @@ function App() {
       <Route path="/my-trips/:id" element=<ProtectedRoute>{<TripDetails/>}</ProtectedRoute>/>
 	    <Route path="/forgot-password" element=<RedirectAuthenticatedUser>{<ForgotPasswordPage />}</RedirectAuthenticatedUser> />
       <Route path="/reset-password" element=<RedirectAuthenticatedUser>{<ResetPasswordPage />}</RedirectAuthenticatedUser> />
+      <Route path="/about" element={<AboutUs />} />
+      <Route path="/contact" element={<ContactUs />} />
     </Routes>
     <Toaster />
     </>
