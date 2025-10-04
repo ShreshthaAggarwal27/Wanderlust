@@ -1,6 +1,7 @@
 import express from "express";
 import {
-  createJournal,
+  createUserJournal,
+  createTripJournal,
   getUserJournals,
   getTripJournals,
   updateJournal,
@@ -9,7 +10,8 @@ import {
 
 const router = express.Router();
 
-router.post("/", createJournal);
+router.post("/user/:userId", createUserJournal);
+router.post("/trip-journal", createTripJournal);
 router.get("/user/:userId", getUserJournals);
 router.get("/trip/:tripId", getTripJournals);
 router.put("/:journalId", updateJournal);

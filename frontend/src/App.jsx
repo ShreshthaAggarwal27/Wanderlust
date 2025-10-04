@@ -12,8 +12,8 @@ import UpdateTrip from "./pages/UpdateTrip";
 import Analytics from "./pages/Analytics";
 import MyTrips from "./pages/MyTrips";
 import TripDetails from "./pages/TripDetails"
-import AboutUs from "./pages/AboutUs"; 
-import ContactUs from "./pages/ContactUs"; 
+import AboutUs from "./components/AboutUs"; 
+import ContactUs from "./components/ContactUs"; 
 import { Toaster } from 'react-hot-toast';
 import useAuthStore from "./store/authStore";
 

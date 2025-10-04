@@ -12,10 +12,13 @@ import { motion } from "framer-motion";
 import useAuthStore from "../store/authStore";
 
 const HeroSection = () => {
-  const { isAuthenticated } = useAuthStore();
+  const { isAuthenticated, user } = useAuthStore();
+  
+  const nameParts = user?.name?.trim().split(" ") || [];
+  const firstName = nameParts[0] || "";
   return (
     <div className="relative w-full h-screen bg-white flex flex-col items-center pt-20 p-10 top-20">
-    <Navbar />
+    <Navbar username={firstName} />
       {/* Dotted Background */}
       <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(0,0,0,0.1)_1px,transparent_1px)] bg-[size:15px_15px]"></div>
 

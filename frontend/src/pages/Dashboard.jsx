@@ -7,7 +7,6 @@ import { motion } from "framer-motion";
 import useAuthStore from "../store/authStore";
 import useTripStore from "../store/tripStore";
 import { format } from "date-fns";
-// import axios from "axios";
 
 const Dashboard = () => {
   // const [date, setDate] = useState(new Date());
@@ -225,7 +224,7 @@ const Dashboard = () => {
         </div>
 
         {/* Bottom Section: Trips and Recommendations */}
-        <div className="grid grid-cols-2 gap-6">
+        <div className="grid gap-6">
           {/* Upcoming Trips */}
           <div className="bg-white p-6 rounded-lg shadow-md">
             <h2 className="text-xl font-semibold mb-4">Upcoming Trips</h2>

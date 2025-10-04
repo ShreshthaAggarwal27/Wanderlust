@@ -15,7 +15,7 @@ const Navbar = ({ username }) => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 z-20 flex justify-between items-center w-full px-10 py-4 bg-blue-100 shadow-md">
+    <nav className="fixed top-0 left-0 z-50 flex justify-between items-center w-full px-10 py-4 shadow-md">
       {/* Logo */}
       <Link to="/" className="text-3xl font-bold flex items-center text-gray-800">
         <img src={logo} alt="Logo" className="w-12 mr-2" /> WanderLust
@@ -24,7 +24,6 @@ const Navbar = ({ username }) => {
       {/* Navigation Links */}
       <div className="flex gap-6 text-lg">
         <Link to="/" className="hover:underline mt-3">Home</Link>
-        <Link to="/features" className="hover:underline mt-3">Features</Link>
         <Link to="/about" className="hover:underline mt-3">About</Link>
         <Link to="/contact" className="hover:underline mt-3">Contact Us</Link>
 

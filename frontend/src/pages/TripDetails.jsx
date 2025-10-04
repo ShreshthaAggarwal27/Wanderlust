@@ -273,6 +273,30 @@ const TripDetails = () => {
       ? [...journals].sort((a, b) => new Date(b.createdOn) - new Date(a.createdOn))
       : [];
 
+      const getAllTripImages = () => {
+        if (!tripState?.map) return [];
+    
+        const images = [];
+    
+        // Add images from the start location
+        if (tripState.map.startLocation?.images) {
+          images.push(...tripState.map.startLocation.images);
+        }
+    
+        // Add images from each location in the route
+        if (tripState.map.route) {
+          tripState.map.route.forEach((location) => {
+            if (location.images) {
+              images.push(...location.images);
+            }
+          });
+        }
+    
+        return images;
+      };
+    
+      const tripImages = getAllTripImages();
+
   return (
     <div>
       <Navbar />
@@ -293,7 +317,7 @@ const TripDetails = () => {
             {tripState.map?.startLocation && (
               <MapContainer
                 center={[tripState.map.startLocation.lat, tripState.map.startLocation.lng]}
-                zoom={12}
+                zoom={8}
                 style={{ height: "500px", width: "100%" }}
               >
                 <AdjustMapView startLocation={tripState.map.startLocation} route={tripState.map.route || []} />
@@ -557,6 +581,24 @@ const TripDetails = () => {
             <p className="text-gray-500">No journals yet.</p>
           )}
         </div>
+
+        <div className="mt-6">
+          <h3 className="text-xl font-bold mb-4">Trip Images</h3>
+          {tripImages.length > 0 ? (
+            <div className="grid grid-cols-3 gap-4">
+              {tripImages.map((image, index) => (
+                <img
+                  key={index}
+                  src={image}
+                  alt={`Trip Image ${index + 1}`}
+                  className="w-full h-48 object-cover rounded-lg"
+                />
+              ))}
+            </div>
+          ) : (
+            <p className="text-gray-500">No images uploaded yet.</p>
+          )}
+        </div>        
       </div>
       <ToastContainer />
     </div>

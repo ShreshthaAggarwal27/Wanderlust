@@ -1,4 +1,4 @@
-import Navbar from "../components/Navbar"; 
+import Navbar from "./Navbar"; 
 import Footer from "../components/Footer"; 
 import AnalyticsImage from "../assets/images/analytics.webp";
 import InteractiveMap from "../assets/images/interactive-map.jpg";

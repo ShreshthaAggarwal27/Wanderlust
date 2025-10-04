@@ -1,10 +1,10 @@
 import Journal from "../models/journal.model.js";
 
 // Create a journal
-export const createJournal = async (req, res) => {
-  const { userId, tripId, type, title, content, tags = [], images = [] } = req.body;
-
+export const createTripJournal = async (req, res) => {
   try {
+    const { userId, tripId, title, content, tags = [], images = [] } = req.body;
+
     // Validate input
     if (!userId || !title || !content) {
       return res.status(400).json({ message: "Missing required fields" });
@@ -16,17 +16,42 @@ export const createJournal = async (req, res) => {
     }
 
     // Create the journal
-    const newJournal = new Journal({
+    const newJournal = await Journal.create({
       userId,
-      tripId: type === "trip" ? tripId : null, // Set tripId only for trip journals
-      type,
+      tripId: tripId, // Set tripId only for trip journals
+      type: "trip",
       title,
       content,
       tags: Array.isArray(tags) ? tags : [],
       images: Array.isArray(images) ? images : [],
     });
 
-    await newJournal.save();
+    res.status(201).json(newJournal);
+  } catch (error) {
+    console.error("Error creating journal:", error);
+    res.status(500).json({ message: "Failed to create journal" });
+  }
+};
+export const createUserJournal = async (req, res) => {
+  try {
+    const { userId, title, content, tags = [], images = [] } = req.body;
+
+    // Validate input
+    if (!userId || !title || !content) {
+      return res.status(400).json({ message: "Missing required fields" });
+    }
+
+    // Create the journal
+    const newJournal = await Journal.create({
+      userId,
+      tripId: null, // Set tripId only for trip journals
+      type: "common",
+      title,
+      content,
+      tags: Array.isArray(tags) ? tags : [],
+      images: Array.isArray(images) ? images : [],
+    });
+
     res.status(201).json(newJournal);
   } catch (error) {
     console.error("Error creating journal:", error);
@@ -46,7 +71,7 @@ export const getUserJournals = async (req, res) => {
     const tripJournals = journals.filter((journal) => journal.type === "trip");
     const commonJournals = journals.filter((journal) => journal.type === "common");
 
-    res.status(200).json({ tripJournals, commonJournals });
+    res.status(200).json({ success: true, tripJournals, commonJournals });
   } catch (error) {
     console.error("Error fetching journals:", error);
     res.status(500).json({ message: "Failed to fetch journals" });
@@ -59,7 +84,7 @@ export const getTripJournals = async (req, res) => {
 
   try {
     const journals = await Journal.find({ tripId, type: "trip" });
-    res.status(200).json(journals);
+    res.status(200).json({success: true, journals});
   } catch (error) {
     console.error("Error fetching trip journals:", error);
     res.status(500).json({ message: "Failed to fetch trip journals" });
